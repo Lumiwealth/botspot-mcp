@@ -57,8 +57,14 @@ class DistributionContracts(unittest.TestCase):
         self.assertEqual(config['mcpServers']['botspot']['url'], ENDPOINT)
         self.assertEqual(config['mcpServers']['botspot']['type'], 'http')
 
+    def test_gemini_extension_declares_remote_http_endpoint(self):
+        manifest = json.loads((ROOT / 'gemini-extension.json').read_text())
+        self.assertEqual(manifest['name'], 'botspot')
+        self.assertIn('free to connect', manifest['description'].lower())
+        self.assertEqual(manifest['mcpServers']['botspot']['httpUrl'], ENDPOINT)
+
     def test_public_configuration_contains_no_credentials_or_hooks(self):
-        for name in ['plugin.json', 'mcp.json', '.mcp.json', '.claude-plugin/plugin.json']:
+        for name in ['plugin.json', 'mcp.json', '.mcp.json', '.claude-plugin/plugin.json', 'gemini-extension.json']:
             value = json.loads((ROOT / name).read_text())
             content = json.dumps(value).lower()
             for forbidden in ['authorization', 'clientsecret', 'password', 'hooks', 'command']:
@@ -79,6 +85,7 @@ class DistributionContracts(unittest.TestCase):
             'server.json': (ROOT / 'server.json').read_text(),
             'plugin.json': (ROOT / 'plugin.json').read_text(),
             '.claude-plugin/plugin.json': (ROOT / '.claude-plugin/plugin.json').read_text(),
+            'gemini-extension.json': (ROOT / 'gemini-extension.json').read_text(),
         }
         for name, text in texts.items():
             lower = text.lower()

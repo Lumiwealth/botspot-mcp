@@ -1,0 +1,10 @@
+{
+  "name": "botspot",
+  "version": "1.0.0",
+  "description": "Connect Gemini CLI to your BotSpot account to review broker accounts and positions, backtest LumiBot strategies, and request trades for approval. Free to connect with BotSpot OAuth.",
+  "mcpServers": {
+    "botspot": {
+      "httpUrl": "https://mcp.botspot.trade/mcp"
+    }
+  }
+}
