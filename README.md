@@ -65,6 +65,22 @@ For Codex CLI, add the same remote endpoint through its MCP settings and complet
 
 MCP support and public distribution differ by product. Grok Build accepts Claude-compatible plugin packages; its official marketplace requires a reviewed catalog pull request pinned to an exact public commit. Grok Bot has separate product surfaces. Muse accepts approved connectors, and its current finance policy excludes new trade-order tools. A working custom connection is not a store approval.
 
+### Gemini CLI
+
+Install this repository as a Gemini CLI extension (`gemini-extension.json`) or register the Streamable HTTP endpoint directly:
+
+```sh
+gemini extensions install https://github.com/Lumiwealth/botspot-mcp
+```
+
+Or add the server directly:
+
+```sh
+gemini mcp add --transport http botspot https://mcp.botspot.trade/mcp
+```
+
+Gemini CLI automatically discovers BotSpot OAuth metadata on first connection.
+
 ## Trading skills for your AI
 
 Free, MIT-licensed LumiBot trading skills that teach Claude Code, Codex, Cursor and other agents to write, backtest and fix strategies: [Lumiwealth/lumibot-trading-skills](https://github.com/Lumiwealth/lumibot-trading-skills).
@@ -92,6 +108,7 @@ The direct connection also exposes writes, including trading and deployment acti
 
 - `plugin.json` and `mcp.json`: portable Agent Plugins package.
 - `.claude-plugin/plugin.json` and `.mcp.json`: compatibility package for Claude-format plugin hosts.
+- `gemini-extension.json`: Gemini CLI extension manifest for direct install and the Gemini CLI extensions gallery (`geminicli.com/extensions`).
 - `server.json`: official MCP Registry metadata.
 - `smithery.yaml` and `glama.json`: directory metadata.
 - `assets/botspot.png`: existing BotSpot brand asset, used unchanged.
