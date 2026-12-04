@@ -88,6 +88,8 @@ The live server discovers its current tool list at connection time. Strategy wor
 
 The direct connection also exposes writes, including trading and deployment actions. Account ownership, plan entitlements and product approvals apply. Connecting an account does not itself authorize a trade. Directory eligibility must be verified against the tools actually offered; do not describe this full connection as read-only.
 
+See [Security, tools, OAuth scopes, data storage and licensing](docs/security-and-capabilities.md) for the complete public breakdown of read-only vs. order-placing tools, OAuth 2.1 scopes (also published at `https://mcp.botspot.trade/.well-known/oauth-protected-resource` and `https://mcp.botspot.trade/.well-known/oauth-authorization-server`), AWS `us-east-1` / Auth0 data storage, and hosted server licensing.
+
 ## Package and license
 
 - `plugin.json` and `mcp.json`: portable Agent Plugins package.
@@ -96,7 +98,7 @@ The direct connection also exposes writes, including trading and deployment acti
 - `smithery.yaml` and `glama.json`: directory metadata.
 - `assets/botspot.png`: existing BotSpot brand asset, used unchanged.
 
-No server executable, hooks or credentials are bundled. The host contacts `mcp.botspot.trade` and discovers BotSpot's authorization provider at `botspot.us.auth0.com`. The hosted service remains commercial; see [LICENSE](LICENSE), [privacy](https://botspot.trade/privacy), [terms](https://botspot.trade/terms) and [support](mailto:contact@botspot.trade).
+No server executable, hooks or credentials are bundled. The host contacts `mcp.botspot.trade` and discovers BotSpot's authorization provider at `botspot.us.auth0.com`. The hosted MCP server itself is proprietary/commercial; see [LICENSE](LICENSE), [security & capabilities](docs/security-and-capabilities.md), [privacy](https://botspot.trade/privacy), [terms](https://botspot.trade/terms) and [support](mailto:contact@botspot.trade).
 
 ## Validate the package
 
