@@ -63,8 +63,29 @@ class DistributionContracts(unittest.TestCase):
         self.assertIn('free to connect', manifest['description'].lower())
         self.assertEqual(manifest['mcpServers']['botspot']['httpUrl'], ENDPOINT)
 
+    def test_antigravity_plugin_declares_remote_mcp_and_marketplace_metadata(self):
+        manifest = json.loads((ROOT / '.antigravity-plugin/plugin.json').read_text())
+        self.assertEqual(manifest['name'], 'botspot')
+        self.assertEqual(manifest['displayName'], 'BotSpot')
+        self.assertEqual(manifest['homepage'], 'https://botspot.trade/agents')
+        self.assertEqual(manifest['repository'], 'https://github.com/Lumiwealth/botspot-mcp')
+        self.assertIn('free to connect', manifest['description'].lower())
+        self.assertTrue((ROOT / manifest['logo']).is_file())
+        self.assertGreaterEqual(len(manifest['suggestedPrompts']), 1)
+        self.assertLessEqual(len(manifest['suggestedPrompts']), 3)
+        config = json.loads((ROOT / 'mcp_config.json').read_text())
+        self.assertEqual(config['mcpServers']['botspot']['url'], ENDPOINT)
+
     def test_public_configuration_contains_no_credentials_or_hooks(self):
-        for name in ['plugin.json', 'mcp.json', '.mcp.json', '.claude-plugin/plugin.json', 'gemini-extension.json']:
+        for name in [
+            'plugin.json',
+            'mcp.json',
+            '.mcp.json',
+            '.claude-plugin/plugin.json',
+            '.antigravity-plugin/plugin.json',
+            'mcp_config.json',
+            'gemini-extension.json',
+        ]:
             value = json.loads((ROOT / name).read_text())
             content = json.dumps(value).lower()
             for forbidden in ['authorization', 'clientsecret', 'password', 'hooks', 'command']:
@@ -85,6 +106,7 @@ class DistributionContracts(unittest.TestCase):
             'server.json': (ROOT / 'server.json').read_text(),
             'plugin.json': (ROOT / 'plugin.json').read_text(),
             '.claude-plugin/plugin.json': (ROOT / '.claude-plugin/plugin.json').read_text(),
+            '.antigravity-plugin/plugin.json': (ROOT / '.antigravity-plugin/plugin.json').read_text(),
             'gemini-extension.json': (ROOT / 'gemini-extension.json').read_text(),
         }
         for name, text in texts.items():

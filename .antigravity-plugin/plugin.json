@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "botspot",
+  "displayName": "BotSpot",
+  "version": "1.0.0",
+  "description": "Connect Antigravity to BotSpot to inspect broker accounts and positions, backtest LumiBot strategies, and request trades for approval. Free to connect with OAuth.",
+  "logo": "assets/botspot.png",
+  "suggestedPrompts": [
+    "Show my connected broker accounts and current portfolio positions in BotSpot without placing any orders",
+    "Create and backtest a moving average crossover strategy on SPY using LumiBot in BotSpot",
+    "Check the status and recent performance of my BotSpot trading bots"
+  ],
+  "author": {
+    "name": "Lumiwealth",
+    "url": "https://botspot.trade"
+  },
+  "homepage": "https://botspot.trade/agents",
+  "repository": "https://github.com/Lumiwealth/botspot-mcp",
+  "license": "Proprietary",
+  "keywords": [
+    "botspot",
+    "lumibot",
+    "trading",
+    "algorithmic-trading",
+    "backtesting",
+    "stocks",
+    "options",
+    "futures",
+    "crypto",
+    "prediction-markets"
+  ]
+}
