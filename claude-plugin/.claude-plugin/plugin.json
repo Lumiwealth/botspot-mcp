@@ -1,0 +1,25 @@
+{
+  "name": "botspot-trading",
+  "version": "1.0.3",
+  "description": "Connect Claude to BotSpot to load free vetted LumiBot trading skills, run fast cloud historical backtests across stocks, options, and futures, inspect connected broker accounts and positions, and request trades for explicit human approval. Free to connect with BotSpot OAuth; optional paid plans unlock heavier backtests and live bots.",
+  "author": {
+    "name": "Lumiwealth",
+    "email": "contact@botspot.trade",
+    "url": "https://botspot.trade"
+  },
+  "homepage": "https://botspot.trade/agents",
+  "repository": "https://github.com/Lumiwealth/botspot-mcp",
+  "license": "LicenseRef-BotSpot-Connection-Config",
+  "keywords": [
+    "botspot",
+    "lumibot",
+    "trading",
+    "backtesting",
+    "algorithmic-trading"
+  ],
+  "mcpServers": "./.mcp.json",
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://botspot.trade/privacy",
+  "displayName": "BotSpot",
+  "supportUrl": "https://botspot.trade/contact"
+}
