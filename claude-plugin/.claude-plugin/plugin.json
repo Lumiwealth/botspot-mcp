@@ -18,5 +18,6 @@
     "algorithmic-trading"
   ],
   "mcpServers": "./.mcp.json",
-  "icon": ".claude-plugin/icon.png"
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://botspot.trade/privacy"
 }
