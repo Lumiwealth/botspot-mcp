@@ -34,6 +34,9 @@ class DistributionContracts(unittest.TestCase):
         self.assertEqual(server['name'], 'io.github.grzesir/botspot-trading')
         self.assertEqual(server['remotes'], [{'type': 'streamable-http', 'url': ENDPOINT}])
         self.assertEqual(server['repository']['url'], 'https://github.com/Lumiwealth/botspot-mcp')
+        self.assertEqual(server['websiteUrl'], 'https://botspot.trade/agents')
+        self.assertTrue(server.get('icons'))
+        self.assertEqual(server['icons'][0]['src'], 'https://raw.githubusercontent.com/Lumiwealth/botspot-mcp/main/assets/botspot-directory.png')
         self.assertLessEqual(len(server['description']), 100)
         self.assertIn('free to connect', server['description'].lower())
 
