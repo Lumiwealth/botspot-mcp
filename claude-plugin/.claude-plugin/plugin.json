@@ -19,5 +19,7 @@
   ],
   "mcpServers": "./.mcp.json",
   "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://botspot.trade/privacy"
+  "privacyPolicyUrl": "https://botspot.trade/privacy",
+  "displayName": "BotSpot",
+  "supportUrl": "https://botspot.trade/contact"
 }
